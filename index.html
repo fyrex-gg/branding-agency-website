@@ -29,12 +29,12 @@
     <link rel="canonical" href="https://exacta.com/">
 
     <!-- Favicons -->
-    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="shortcut icon" href="/favicon.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <meta name="apple-mobile-web-app-title" content="MyWebSite" />
-    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="icon" type="image/png" href="images/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+    <link rel="shortcut icon" href="images/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Exacta" />
+    <link rel="manifest" href="images/site.webmanifest" />
 
     <title>Exacta - Агенция за Брандиране | Създаваме Незабравими Марки</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -64,17 +64,14 @@
         "email": "exacta_adv@abv.com",
         "availableLanguage": ["Bulgarian"]
       },
-      "sameAs": [
-        "REPLACE_WITH_YOUR_FACEBOOK",
-        "REPLACE_WITH_YOUR_INSTAGRAM",
-        "REPLACE_WITH_YOUR_LINKEDIN"
-      ]
+      "sameAs": []
     }
     </script>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    
+    <!-- Skip to main content for accessibility -->
+    <a href="#main-content" class="skip-to-content">Към основното съдържание</a>
 
     <!-- Navigation -->
     <nav class="navbar" role="navigation" aria-label="Главна навигация">
@@ -128,7 +125,7 @@
                             <path d="M4 10h12m0 0l-4-4m4 4l-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
                     </a>
-                    <a href="#catalogues" class="btn btn-secondary">Вижте Нашата Работа</a>
+                    <a href="#catalogues" class="btn btn-ghost">Вижте Нашата Работа</a>
                 </div>
                 <div class="hero-stats">
                     <div class="stat">
@@ -295,6 +292,9 @@
 
         <div class="container">
             <h2 class="section-title">Каталози на Партньори</h2>
+            <p class="carousel-info" role="region" aria-label="Инструкции за каруселата">
+                Придвижете мишката наляво или надясно за да разгледате каталозите. Кликнете върху каталог за да го отворите.
+            </p>
 
             <div class="carousel-interaction-area"></div>
 
@@ -551,6 +551,7 @@
                         </div>
                     </div>
                 </div>
+                <button class="testimonials-pause" aria-label="Пауза на каруселата" aria-pressed="false" style="position: absolute; bottom: 1rem; right: 1rem; z-index: 10; background: var(--card-bg); border: 1px solid var(--border-color); padding: 0.5rem 1rem; border-radius: 0.5rem; cursor: pointer;">⏸️ Пауза</button>
             </div>
         </div>
     </section>

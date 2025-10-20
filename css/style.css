@@ -19,12 +19,12 @@
     --input: 0 0% 89.8%;
     --ring: 0 0% 3.9%;
 
-    /* Converted to hex for use */
+    /* Converted to hex for use - improved contrast */
     --primary-color: hsl(0 0% 9%);
     --secondary-color: hsl(0 0% 18%);
     --dark-color: hsl(0 0% 9%);
     --light-color: hsl(0 0% 98%);
-    --text-color: hsl(0 0% 40%);
+    --text-color: hsl(0 0% 35%);
     --text-foreground: hsl(0 0% 9%);
     --border-color: hsl(0 0% 92%);
     --bg-color: hsl(0 0% 100%);
@@ -1078,6 +1078,35 @@ section {
     border-color: var(--text-foreground);
     transform: translateY(-4px);
     box-shadow: var(--shadow-lg);
+}
+
+.btn-ghost {
+    background: transparent;
+    color: var(--text-foreground);
+    border: none;
+    animation: fadeInUp 0.8s ease-out 0.5s backwards;
+    position: relative;
+}
+
+.btn-ghost::after {
+    content: '';
+    position: absolute;
+    bottom: 8px;
+    left: 20px;
+    right: 20px;
+    height: 2px;
+    background: var(--text-foreground);
+    opacity: 0.3;
+    transition: opacity 0.3s ease;
+}
+
+.btn-ghost:hover {
+    background: transparent;
+    transform: translateY(-2px);
+}
+
+.btn-ghost:hover::after {
+    opacity: 1;
 }
 
 .btn-primary {
