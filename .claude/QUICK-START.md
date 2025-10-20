@@ -45,8 +45,8 @@ Validates UI/UX and accessibility (requires Playwright MCP).
 Go to: **Settings** → **Secrets and variables** → **Actions**
 
 Create secret:
-- **Name:** `CLAUDE_CODE_OAUTH_TOKEN`
-- **Value:** Your Claude API token
+- **Name:** `ANTHROPIC_API_KEY`
+- **Value:** Your Anthropic API key from https://console.anthropic.com/
 
 ### 2. Enable Workflows
 - Push your `.github/workflows/` files

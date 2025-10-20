@@ -3,7 +3,8 @@
     "allow": [
       "Bash(start index.html)",
       "Bash(dir:*)",
-      "Bash(echo:*)"
+      "Bash(echo:*)",
+      "Bash(git commit:*)"
     ],
     "deny": [],
     "ask": []

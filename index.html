@@ -29,11 +29,12 @@
     <link rel="canonical" href="https://exacta.com/">
 
     <!-- Favicons -->
-    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
-    <link rel="icon" type="image/png" sizes="96x96" href="images/favicon-96x96.png">
-    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="MyWebSite" />
+    <link rel="manifest" href="/site.webmanifest" />
 
     <title>Exacta - Агенция за Брандиране | Създаваме Незабравими Марки</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -51,25 +52,29 @@
       "description": "Водеща агенция за брандиране в България",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "REPLACE_WITH_YOUR_STREET",
+        "streetAddress": "Родопски извор 45В",
         "addressLocality": "София",
-        "postalCode": "REPLACE_WITH_POSTAL_CODE",
+        "postalCode": "1000",
         "addressCountry": "BG"
       },
       "contactPoint": {
         "@type": "ContactPoint",
-        "telephone": "REPLACE_WITH_YOUR_PHONE",
+        "telephone": "+359877242663",
         "contactType": "customer service",
-        "email": "REPLACE_WITH_YOUR_EMAIL",
+        "email": "exacta_adv@abv.com",
         "availableLanguage": ["Bulgarian"]
-      }
+      },
+      "sameAs": [
+        "REPLACE_WITH_YOUR_FACEBOOK",
+        "REPLACE_WITH_YOUR_INSTAGRAM",
+        "REPLACE_WITH_YOUR_LINKEDIN"
+      ]
     }
     </script>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <!-- Skip to main content for accessibility -->
-    <a href="#main-content" class="skip-to-content">Към основното съдържание</a>
+    
 
     <!-- Navigation -->
     <nav class="navbar" role="navigation" aria-label="Главна навигация">
@@ -80,11 +85,11 @@
             <ul class="nav-menu">
                 <li><a href="#home">Начало</a></li>
                 <li><a href="#services">Услуги</a></li>
-                <li><a href="#portfolio">Портфолио</a></li>
+                <li><a href="#catalogues">Каталози</a></li>
                 <li><a href="#about">За нас</a></li>
                 <li><a href="#contact">Контакти</a></li>
             </ul>
-            <div class="navbar-actions">
+            <div style="display: flex; align-items: center; gap: 1.5rem;">
                 <button class="hamburger" aria-label="Отвори меню" aria-expanded="false">
                     <span></span>
                     <span></span>
@@ -123,7 +128,7 @@
                             <path d="M4 10h12m0 0l-4-4m4 4l-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
                     </a>
-                    <a href="#portfolio" class="btn btn-secondary">Вижте Нашата Работа</a>
+                    <a href="#catalogues" class="btn btn-secondary">Вижте Нашата Работа</a>
                 </div>
                 <div class="hero-stats">
                     <div class="stat">
@@ -182,8 +187,112 @@
         </div>
     </section>
 
-    <!-- Portfolio Section with 3D Carousel -->
-    <section id="portfolio" class="portfolio">
+    <!-- Catalogues Section with 3D Carousel -->
+    <section id="catalogues" class="catalogues">
+        <style>
+            .catalogues {
+                min-height: 120vh;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                position: relative;
+                overflow: hidden;
+                perspective: 2000px;
+                padding: 5rem 0 2rem 0;
+            }
+
+            .catalogues .container {
+                width: 100%;
+                max-width: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 3rem;
+            }
+
+            .catalogues .section-title {
+                position: relative;
+                z-index: 200;
+                transform: translateY(-100px);
+            }
+
+            .carousel-3d-container {
+                position: relative;
+                width: 200px;
+                height: 300px;
+                transform-style: preserve-3d;
+                transition: transform 0.1s linear;
+                pointer-events: none;
+            }
+
+            .carousel-3d-item {
+                position: absolute;
+                width: 200px;
+                height: 300px;
+                left: 0;
+                top: 0;
+                border-radius: 12px;
+                overflow: hidden;
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+                backface-visibility: visible;
+                transform: rotateY(calc(360deg / 14 * var(--item-index))) translateZ(550px) translateY(-50px);
+                cursor: pointer;
+                transition: transform 0.3s ease, filter 0.3s ease, box-shadow 0.3s ease;
+                pointer-events: all;
+            }
+
+            .carousel-3d-item:hover {
+                transform: rotateY(calc(360deg / 14 * var(--item-index))) translateZ(550px) translateY(-50px) scale(1.25);
+                box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+                z-index: 200;
+            }
+
+
+            .carousel-3d-item a {
+                display: block;
+                width: 100%;
+                height: 100%;
+                text-decoration: none;
+            }
+
+            .carousel-3d-item img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+                backface-visibility: visible;
+            }
+
+            .carousel-interaction-area {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                z-index: 150;
+                pointer-events: none;
+            }
+
+            .carousel-3d-container {
+                z-index: 100;
+                pointer-events: none;
+            }
+
+            .carousel-3d-item {
+                pointer-events: all;
+                z-index: 160;
+            }
+
+            .carousel-info {
+                color: var(--text-primary);
+                font-size: 14px;
+                text-align: center;
+                opacity: 0.7;
+                z-index: 100;
+            }
+        </style>
+
         <div class="container">
             <h2 class="section-title">Каталози на Партньори</h2>
 
@@ -261,7 +370,74 @@
                     </a>
                 </div>
             </div>
+
+            
         </div>
+
+        <script>
+            (function() {
+                const carousel = document.querySelector('.carousel-3d-container');
+                let currentRotation = 0;
+                let isHovering = false;
+                let rotationSpeed = 0;
+                let lastMouseX = window.innerWidth / 2;
+                const autoRotationSpeed = 360 / (80 * 60);
+                const totalImages = 14;
+                const anglePerImage = 360 / totalImages;
+                const centerThreshold = 50;
+                let isCentering = false;
+
+                function animate() {
+                    if (isCentering) {
+                        const nearestImageAngle = Math.round(currentRotation / anglePerImage) * anglePerImage;
+                        const diff = nearestImageAngle - currentRotation;
+
+                        if (Math.abs(diff) < 0.1) {
+                            currentRotation = nearestImageAngle;
+                            isCentering = false;
+                        } else {
+                            currentRotation += diff * 0.1;
+                        }
+                    } else if (isHovering) {
+                        currentRotation += rotationSpeed;
+                    } else {
+                        currentRotation += autoRotationSpeed;
+                    }
+                    carousel.style.transform = `rotateX(-8deg) rotateY(${currentRotation}deg)`;
+                    requestAnimationFrame(animate);
+                }
+
+                animate();
+
+                carousel.addEventListener('mouseenter', (e) => {
+                    isHovering = true;
+                    lastMouseX = e.clientX;
+                });
+
+                carousel.addEventListener('mousemove', (e) => {
+                    if (!isHovering) return;
+
+                    const centerX = window.innerWidth / 2;
+                    const mouseX = e.clientX;
+                    const distanceFromCenter = mouseX - centerX;
+
+                    if (Math.abs(distanceFromCenter) < centerThreshold) {
+                        isCentering = true;
+                        rotationSpeed = 0;
+                    } else {
+                        isCentering = false;
+                        const speedMultiplier = -0.2 / centerX;
+                        rotationSpeed = distanceFromCenter * speedMultiplier;
+                    }
+                });
+
+                carousel.addEventListener('mouseleave', () => {
+                    isHovering = false;
+                    isCentering = false;
+                    rotationSpeed = 0;
+                });
+            })();
+        </script>
     </section>
 
     <!-- Testimonials Section -->
@@ -413,7 +589,7 @@
             <div class="contact-content">
                 <form class="contact-form" id="contactForm" novalidate>
                     <!-- Honeypot field for spam prevention -->
-                    <input type="text" name="honeypot" tabindex="-1" autocomplete="off">
+                    <input type="text" name="honeypot" style="display:none" tabindex="-1" autocomplete="off">
 
                     <div class="form-group">
                         <label for="contact-name" class="visually-hidden">Вашето Име</label>
@@ -466,14 +642,17 @@
                     <div class="info-item">
                         <h3>Имейл</h3>
                         <p><a href="mailto:info@exacta.bg">info@exacta.bg</a></p>
+                        
                     </div>
                     <div class="info-item">
                         <h3>Телефон</h3>
-                        <p><a href="tel:+359888123456">+359 888 123 456</a></p>
+                        <p><a href="tel:+359877242663">+359 877 242 663</a></p>
+                        
                     </div>
                     <div class="info-item">
                         <h3>Локация</h3>
-                        <p>бул. Витоша 123<br>София 1000, България</p>
+                        <p>ул. Родопски извор 45В<br>София 1000, България</p>
+                        
                     </div>
                 </div>
             </div>
@@ -485,8 +664,8 @@
     <footer class="footer">
         <div class="container">
             <p>&copy; 2025 Exacta. Всички права запазени. |
-                <a href="privacy-policy.html">Политика за Поверителност</a> |
-                <a href="terms-of-service.html">Условия за Ползване</a>
+                <a href="privacy-policy.html" style="color: var(--bg-color); text-decoration: underline;">Политика за Поверителност</a> |
+                <a href="terms-of-service.html" style="color: var(--bg-color); text-decoration: underline;">Условия за Ползване</a>
             </p>
         </div>
     </footer>
