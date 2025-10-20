@@ -603,11 +603,11 @@ if (testimonialsTrack) {
 
         if (Math.abs(diff) > swipeThreshold) {
             if (diff > 0) {
-                // Swiped left
-                currentRotation += anglePerImage;
-            } else {
-                // Swiped right
+                // Swiped left - move carousel right (more intuitive)
                 currentRotation -= anglePerImage;
+            } else {
+                // Swiped right - move carousel left (more intuitive)
+                currentRotation += anglePerImage;
             }
         }
     }
