@@ -1,0 +1,117 @@
+/* 3D Carousel Styles */
+
+/* Z-index scale for carousel stacking context */
+:root {
+    --z-carousel-title: 200;
+    --z-carousel-item-hover: 200;
+    --z-carousel-interaction: 150;
+    --z-carousel-info: 100;
+    --z-carousel-container: 100;
+}
+
+.catalogues {
+    min-height: 120vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    perspective: 1500px;
+    perspective-origin: 50% 40%;
+    padding: 5rem 0 2rem 0;
+}
+
+.catalogues .container {
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3rem;
+}
+
+.catalogues .section-title {
+    position: relative;
+    z-index: var(--z-carousel-title);
+    transform: translateY(-100px);
+}
+
+.carousel-3d-container {
+    position: relative;
+    width: 220px;
+    height: 330px;
+    transform-style: preserve-3d;
+    transition: transform 0.1s linear;
+    /* pointer-events removed - let child items control their own click behavior */
+    /* Offset to account for translateY(-30px) in items */
+    margin-top: -30px;
+}
+
+.carousel-3d-item {
+    position: absolute;
+    width: 220px;
+    height: 330px;
+    left: 0;
+    top: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.5);
+    backface-visibility: visible;
+    transform: rotateY(calc(360deg / 14 * var(--item-index))) translateZ(600px) translateY(-30px);
+    cursor: pointer;
+    /* Removed transitions to prevent choppiness during continuous animation */
+    will-change: transform, filter, opacity;
+    /* Use CSS custom properties for dynamic effects */
+    --item-blur: 0;
+    --item-brightness: 1;
+    --item-opacity: 1;
+    filter: blur(calc(var(--item-blur) * 1px)) brightness(var(--item-brightness));
+    opacity: var(--item-opacity);
+    /* pointer-events controlled dynamically by JavaScript */
+}
+
+.carousel-3d-item:hover {
+    transform: rotateY(calc(360deg / 14 * var(--item-index))) translateZ(600px) translateY(-30px) scale(1.15);
+    box-shadow: 0 35px 90px rgba(0, 0, 0, 0.7);
+    z-index: var(--z-carousel-item-hover);
+    filter: blur(0px) brightness(1.1) !important;
+    opacity: 1 !important;
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.2s ease;
+}
+
+.carousel-3d-item a {
+    display: block;
+    width: 100%;
+    height: 100%;
+    text-decoration: none;
+}
+
+.carousel-3d-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    backface-visibility: visible;
+}
+
+.carousel-interaction-area {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: var(--z-carousel-interaction);
+    pointer-events: none;
+}
+
+.carousel-info {
+    color: var(--text-color);
+    font-size: 14px;
+    text-align: center;
+    opacity: 0.8;
+    z-index: var(--z-carousel-info);
+    max-width: 600px;
+    line-height: 1.6;
+}

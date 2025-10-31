@@ -37,9 +37,6 @@
     <link rel="manifest" href="images/site.webmanifest" />
 
     <title>Exacta - Агенция за Брандиране | Създаваме Незабравими Марки</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
     <!-- Structured Data -->
     <script type="application/ld+json">
@@ -67,9 +64,13 @@
       "sameAs": []
     }
     </script>
+    <link rel="stylesheet" href="css/fonts.css">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/carousel.css">
 </head>
 <body>
+
+
     <!-- Navigation -->
     <nav class="navbar" role="navigation" aria-label="Главна навигация">
         <div class="container">
@@ -183,110 +184,6 @@
 
     <!-- Catalogues Section with 3D Carousel -->
     <section id="catalogues" class="catalogues">
-        <style>
-            .catalogues {
-                min-height: 120vh;
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
-                align-items: center;
-                position: relative;
-                overflow: hidden;
-                perspective: 2000px;
-                padding: 5rem 0 2rem 0;
-            }
-
-            .catalogues .container {
-                width: 100%;
-                max-width: 100%;
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                gap: 3rem;
-            }
-
-            .catalogues .section-title {
-                position: relative;
-                z-index: 200;
-                transform: translateY(-100px);
-            }
-
-            .carousel-3d-container {
-                position: relative;
-                width: 200px;
-                height: 300px;
-                transform-style: preserve-3d;
-                transition: transform 0.1s linear;
-                pointer-events: none;
-            }
-
-            .carousel-3d-item {
-                position: absolute;
-                width: 200px;
-                height: 300px;
-                left: 0;
-                top: 0;
-                border-radius: 12px;
-                overflow: hidden;
-                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
-                backface-visibility: visible;
-                transform: rotateY(calc(360deg / 14 * var(--item-index))) translateZ(550px) translateY(-50px);
-                cursor: pointer;
-                transition: transform 0.3s ease, filter 0.3s ease, box-shadow 0.3s ease;
-                pointer-events: all;
-            }
-
-            .carousel-3d-item:hover {
-                transform: rotateY(calc(360deg / 14 * var(--item-index))) translateZ(550px) translateY(-50px) scale(1.25);
-                box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
-                z-index: 200;
-            }
-
-
-            .carousel-3d-item a {
-                display: block;
-                width: 100%;
-                height: 100%;
-                text-decoration: none;
-            }
-
-            .carousel-3d-item img {
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-                display: block;
-                backface-visibility: visible;
-            }
-
-            .carousel-interaction-area {
-                position: fixed;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                z-index: 150;
-                pointer-events: none;
-            }
-
-            .carousel-3d-container {
-                z-index: 100;
-                pointer-events: none;
-            }
-
-            .carousel-3d-item {
-                pointer-events: all;
-                z-index: 160;
-            }
-
-            .carousel-info {
-                color: var(--text-primary);
-                font-size: 14px;
-                text-align: center;
-                opacity: 0.7;
-                z-index: 100;
-            }
-        </style>
-
         <div class="container">
             <h2 class="section-title">Каталози на Партньори</h2>
 
@@ -365,75 +262,10 @@
                 </div>
             </div>
 
-            <p class="carousel-info" role="region" aria-label="Инструкции за каруселата" style="margin-top: 3rem; text-align: center;">
-                Придвижете мишката наляво или надясно за да разгледате каталозите. Използвайте стрелките ← → на клавиатурата или плъзнете с пръст на мобилно устройство. Кликнете върху каталог за да го отворите.
+            <p class="carousel-info" role="region" aria-label="Инструкции за каруселата" style="margin-top: calc(3rem); text-align: center;">
+                Използвайте стрелките ← → на клавиатурата или плъзнете с пръст на мобилно устройство за да разгледате каталозите. Кликнете върху каталог за да го отворите.
             </p>
         </div>
-
-        <script>
-            (function() {
-                const carousel = document.querySelector('.carousel-3d-container');
-                let currentRotation = 0;
-                let isHovering = false;
-                let rotationSpeed = 0;
-                let lastMouseX = window.innerWidth / 2;
-                const autoRotationSpeed = 360 / (80 * 60);
-                const totalImages = 14;
-                const anglePerImage = 360 / totalImages;
-                const centerThreshold = 50;
-                let isCentering = false;
-
-                function animate() {
-                    if (isCentering) {
-                        const nearestImageAngle = Math.round(currentRotation / anglePerImage) * anglePerImage;
-                        const diff = nearestImageAngle - currentRotation;
-
-                        if (Math.abs(diff) < 0.1) {
-                            currentRotation = nearestImageAngle;
-                            isCentering = false;
-                        } else {
-                            currentRotation += diff * 0.1;
-                        }
-                    } else if (isHovering) {
-                        currentRotation += rotationSpeed;
-                    } else {
-                        currentRotation += autoRotationSpeed;
-                    }
-                    carousel.style.transform = `rotateX(-8deg) rotateY(${currentRotation}deg)`;
-                    requestAnimationFrame(animate);
-                }
-
-                animate();
-
-                carousel.addEventListener('mouseenter', (e) => {
-                    isHovering = true;
-                    lastMouseX = e.clientX;
-                });
-
-                carousel.addEventListener('mousemove', (e) => {
-                    if (!isHovering) return;
-
-                    const centerX = window.innerWidth / 2;
-                    const mouseX = e.clientX;
-                    const distanceFromCenter = mouseX - centerX;
-
-                    if (Math.abs(distanceFromCenter) < centerThreshold) {
-                        isCentering = true;
-                        rotationSpeed = 0;
-                    } else {
-                        isCentering = false;
-                        const speedMultiplier = -0.2 / centerX;
-                        rotationSpeed = distanceFromCenter * speedMultiplier;
-                    }
-                });
-
-                carousel.addEventListener('mouseleave', () => {
-                    isHovering = false;
-                    isCentering = false;
-                    rotationSpeed = 0;
-                });
-            })();
-        </script>
     </section>
 
     <!-- Testimonials Section -->
@@ -594,7 +426,7 @@
                             type="text"
                             id="contact-name"
                             name="name"
-                            placeholder="Вашето Име"
+                            placeholder="Вашето Име *"
                             required
                             aria-required="true"
                             autocomplete="name">
@@ -606,7 +438,7 @@
                             type="email"
                             id="contact-email"
                             name="email"
-                            placeholder="Вашият Имейл"
+                            placeholder="Вашият Имейл *"
                             required
                             aria-required="true"
                             autocomplete="email">
@@ -626,7 +458,7 @@
                         <textarea
                             id="contact-message"
                             name="message"
-                            placeholder="Вашето Съобщение"
+                            placeholder="Вашето Съобщение *"
                             rows="5"
                             required
                             aria-required="true"></textarea>
@@ -668,5 +500,6 @@
     </footer>
 
     <script src="js/script.js"></script>
+    <script src="js/carousel.js"></script>
 </body>
 </html>

@@ -5,6 +5,28 @@
     box-sizing: border-box;
 }
 
+/* Skip to content link - Accessibility */
+.skip-to-content {
+    position: absolute;
+    left: -9999px;
+    z-index: 9999;
+    padding: 1rem 2rem;
+    background: var(--primary-color);
+    color: var(--light-color);
+    text-decoration: none;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.skip-to-content:focus {
+    left: 50%;
+    transform: translateX(-50%);
+    top: 1rem;
+    outline: 3px solid var(--text-foreground);
+    outline-offset: 2px;
+}
+
 :root {
     /* Shadcn-inspired neutral colors */
     --primary: 0 0% 9%;
@@ -66,7 +88,7 @@
     --secondary-color: hsl(0 0% 90%);
     --dark-color: hsl(0 0% 98%);
     --light-color: hsl(0 0% 8%);
-    --text-color: hsl(0 0% 60%);
+    --text-color: hsl(0 0% 70%);
     --text-foreground: hsl(0 0% 98%);
     --border-color: hsl(0 0% 20%);
     --bg-color: hsl(0 0% 4%);
@@ -651,71 +673,7 @@ section {
     transform: translateY(-100px);
 }
 
-.carousel-3d-container {
-    position: relative;
-    width: 200px;
-    height: 300px;
-    transform-style: preserve-3d;
-    transition: transform 0.1s linear;
-    pointer-events: none;
-    z-index: 100;
-}
-
-.carousel-3d-item {
-    position: absolute;
-    width: 200px;
-    height: 300px;
-    left: 0;
-    top: 0;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
-    backface-visibility: visible;
-    transform: rotateY(calc(360deg / 14 * var(--item-index))) translateZ(1000px) translateY(-50px);
-    cursor: pointer;
-    transition: transform 0.3s ease, filter 0.3s ease, box-shadow 0.3s ease;
-    pointer-events: all;
-    z-index: 160;
-}
-
-.carousel-3d-item:hover {
-    transform: rotateY(calc(360deg / 14 * var(--item-index))) translateZ(1000px) translateY(-50px) scale(1.25);
-    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
-    z-index: 200;
-}
-
-.carousel-3d-item a {
-    display: block;
-    width: 100%;
-    height: 100%;
-    text-decoration: none;
-}
-
-.carousel-3d-item img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    backface-visibility: visible;
-}
-
-.carousel-interaction-area {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 150;
-    pointer-events: none;
-}
-
-.carousel-info {
-    color: var(--text-primary);
-    font-size: 14px;
-    text-align: center;
-    opacity: 0.7;
-    z-index: 100;
-}
+/* Carousel styles moved to css/carousel.css for better organization */
 
 /* Portfolio Grid (Legacy - if needed) */
 .portfolio-grid {

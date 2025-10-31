@@ -508,122 +508,25 @@ if (testimonialsTrack) {
     });
 }
 
-// 3D Carousel functionality
-(function() {
-    const carousel = document.querySelector('.carousel-3d-container');
-    if (!carousel) return;
-
-    let currentRotation = 0;
-    let isHovering = false;
-    let rotationSpeed = 0;
-    let lastMouseX = window.innerWidth / 2;
-    const autoRotationSpeed = 360 / (80 * 60);
-    const totalImages = 14;
-    const anglePerImage = 360 / totalImages;
-    const centerThreshold = 50;
-    let isCentering = false;
-
-    function animate() {
-        if (isCentering) {
-            const nearestImageAngle = Math.round(currentRotation / anglePerImage) * anglePerImage;
-            const diff = nearestImageAngle - currentRotation;
-
-            if (Math.abs(diff) < 0.1) {
-                currentRotation = nearestImageAngle;
-                isCentering = false;
-            } else {
-                currentRotation += diff * 0.1;
-            }
-        } else if (isHovering) {
-            currentRotation += rotationSpeed;
-        } else {
-            currentRotation += autoRotationSpeed;
-        }
-        carousel.style.transform = `rotateX(-8deg) rotateY(${currentRotation}deg)`;
-        requestAnimationFrame(animate);
-    }
-
-    animate();
-
-    carousel.addEventListener('mouseenter', (e) => {
-        isHovering = true;
-        lastMouseX = e.clientX;
-    });
-
-    carousel.addEventListener('mousemove', (e) => {
-        if (!isHovering) return;
-
-        const centerX = window.innerWidth / 2;
-        const mouseX = e.clientX;
-        const distanceFromCenter = mouseX - centerX;
-
-        if (Math.abs(distanceFromCenter) < centerThreshold) {
-            isCentering = true;
-            rotationSpeed = 0;
-        } else {
-            isCentering = false;
-            const speedMultiplier = -0.2 / centerX;
-            rotationSpeed = distanceFromCenter * speedMultiplier;
-        }
-    });
-
-    carousel.addEventListener('mouseleave', () => {
-        isHovering = false;
-        isCentering = false;
-        rotationSpeed = 0;
-    });
-
-    // Keyboard navigation for carousel
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowLeft') {
-            currentRotation -= anglePerImage;
-            e.preventDefault();
-        } else if (e.key === 'ArrowRight') {
-            currentRotation += anglePerImage;
-            e.preventDefault();
-        }
-    });
-
-    // Touch support for mobile
-    let touchStartX = 0;
-    let touchEndX = 0;
-
-    carousel.addEventListener('touchstart', (e) => {
-        touchStartX = e.changedTouches[0].screenX;
-    }, { passive: true });
-
-    carousel.addEventListener('touchend', (e) => {
-        touchEndX = e.changedTouches[0].screenX;
-        handleSwipe();
-    }, { passive: true });
-
-    function handleSwipe() {
-        const swipeThreshold = 50;
-        const diff = touchStartX - touchEndX;
-
-        if (Math.abs(diff) > swipeThreshold) {
-            if (diff > 0) {
-                // Swiped left - move carousel right (more intuitive)
-                currentRotation -= anglePerImage;
-            } else {
-                // Swiped right - move carousel left (more intuitive)
-                currentRotation += anglePerImage;
-            }
-        }
-    }
-})();
-
 // Testimonials pause button functionality
 const pauseButton = document.querySelector('.testimonials-pause');
 if (pauseButton) {
     let isPaused = false;
-    pauseButton.addEventListener('click', () => {
-        isPaused = !isPaused;
-        const track = document.querySelector('.testimonials-track');
-        if (track) {
-            track.style.animationPlayState = isPaused ? 'paused' : 'running';
-            pauseButton.textContent = isPaused ? '▶️ Продължи' : '⏸️ Пауза';
-            pauseButton.setAttribute('aria-pressed', isPaused);
-        }
-    });
+    try {
+        pauseButton.addEventListener('click', () => {
+            try {
+                isPaused = !isPaused;
+                const track = document.querySelector('.testimonials-track');
+                if (track) {
+                    track.style.animationPlayState = isPaused ? 'paused' : 'running';
+                    pauseButton.textContent = isPaused ? '▶️ Продължи' : '⏸️ Пауза';
+                    pauseButton.setAttribute('aria-pressed', isPaused);
+                }
+            } catch (err) {
+                console.warn('Testimonials pause toggle failed:', err);
+            }
+        });
+    } catch (err) {
+        console.warn('Failed to initialize testimonials pause button:', err);
+    }
 }
